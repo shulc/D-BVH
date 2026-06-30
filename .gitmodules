@@ -1,0 +1,3 @@
+[submodule "extern/nanort"]
+	path = extern/nanort
+	url = https://github.com/lighttransport/nanort.git
