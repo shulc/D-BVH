@@ -13,11 +13,19 @@
         "cmake --build \"$PACKAGE_DIR/build\" -j --target dbvh_c"
     ],
 
-    "lflags-posix": [
-        "-L$PACKAGE_DIR/build"
+    "preBuildCommands-windows": [
+        "git -C \"$PACKAGE_DIR\" submodule update --init --recursive",
+        "cmake -S \"$PACKAGE_DIR\" -B \"$PACKAGE_DIR/build\"",
+        "cmake --build \"$PACKAGE_DIR/build\" --config Release --target dbvh_c"
     ],
 
-    "libs-posix": ["dbvh_c", "stdc++", "m"],
+    "lflags-posix": ["-L$PACKAGE_DIR/build"],
+    "lflags-windows": ["$PACKAGE_DIR/build/Release/dbvh_c.lib"],
+
+    "libs-linux": ["dbvh_c", "stdc++", "m"],
+    "libs-osx": ["dbvh_c", "c++", "m"],
+
+    "dflags-windows": ["-mscrtlib=msvcrt"],
 
     "configurations": [
         {

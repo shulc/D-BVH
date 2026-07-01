@@ -19,10 +19,13 @@ target_include_directories(dbvh_c
     PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/extern/nanort
 )
 
-target_compile_options(dbvh_c PRIVATE
-    -Wall
-    -Wno-deprecated-declarations
-    # nanort uses unsigned/signed comparisons internally; silence for clean build
-    -Wno-sign-compare
-    -Wno-unused-parameter
-)
+# GCC/Clang warning flags only — MSVC (cl) doesn't understand -W* and would choke.
+if(NOT MSVC)
+    target_compile_options(dbvh_c PRIVATE
+        -Wall
+        -Wno-deprecated-declarations
+        # nanort uses unsigned/signed comparisons internally; silence for clean build
+        -Wno-sign-compare
+        -Wno-unused-parameter
+    )
+endif()
